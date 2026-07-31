@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>♻️ Recicla Comunidad - App de Reciclaje</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f0f7f0;
+            color: #1a2e1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #d4e8d4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d7a3a;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e5a28;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 46, 26, 0.92);
+            backdrop-filter: blur(16px);
+            padding: 14px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #7ddf8a;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav .logo span {
+            color: #fff;
+            font-weight: 300;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        nav .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        nav .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #7ddf8a;
+            transition: 0.3s;
+        }
+
+        nav .nav-links a:hover {
+            color: #fff;
+        }
+        nav .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: #7ddf8a;
+            color: #1a2e1a !important;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700 !important;
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        .nav-cta:hover {
+            background: #a3e8ad !important;
+            transform: scale(1.04);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            margin-top: 72px;
+            min-height: 90vh;
+            background: linear-gradient(135deg, #0f2b0f 0%, #1a4a2a 40%, #2d7a3a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '♻️';
+            position: absolute;
+            font-size: 500px;
+            opacity: 0.04;
+            right: -80px;
+            bottom: -120px;
+            transform: rotate(12deg);
+        }
+
+        .hero::after {
+            content: '🌱';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.05;
+            left: -60px;
+            top: -40px;
+            transform: rotate(-20deg);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 .highlight {
+            color: #7ddf8a;
+            position: relative;
+        }
+
+        .hero-text h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: rgba(125, 223, 138, 0.25);
+            border-radius: 10px;
+        }
+
+        .hero-text p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 10px;
+        }
+
+        .hero-stats .stat {
+            color: #fff;
+        }
+
+        .hero-stats .stat .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #7ddf8a;
+            display: block;
+        }
+
+        .hero-stats .stat .label {
+            font-size: 13px;
+            opacity: 0.6;
+            font-weight: 400;
+        }
+
+        .hero-phone {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-mockup {
+            background: #1a2e1a;
+            border-radius: 40px;
+            padding: 16px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 320px;
+            width: 100%;
+            transition: 0.4s;
+        }
+
+        .phone-mockup:hover {
+            transform: translateY(-8px) scale(1.01);
+        }
+
+        .phone-screen {
+            background: #0f1f0f;
+            border-radius: 28px;
+            padding: 20px;
+            aspect-ratio: 9 / 19;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-screen .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #7ddf8a;
+            font-weight: 700;
+            font-size: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .phone-screen .app-header .badge {
+            background: #7ddf8a;
+            color: #0f1f0f;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .phone-screen .points-display {
+            background: rgba(125, 223, 138, 0.08);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid rgba(125, 223, 138, 0.12);
+        }
+
+        .phone-screen .points-display .pts {
+            font-size: 28px;
+            font-weight: 800;
+            color: #7ddf8a;
+        }
+
+        .phone-screen .points-display .pts-label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .phone-screen .recycling-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .phone-screen .recycling-grid .item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+            font-size: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: 0.2s;
+        }
+
+        .phone-screen .recycling-grid .item:hover {
+            background: rgba(125, 223, 138, 0.08);
+        }
+
+        .phone-screen .recycling-grid .item .label {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.4);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .phone-screen .streak-bar {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 11px;
+        }
+
+        .phone-screen .streak-bar .fire {
+            color: #ff8a5c;
+        }
+
+        .btn-download {
+            display: inline-block;
+            background: #7ddf8a;
+            color: #0f2b0f;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 8px 30px rgba(125, 223, 138, 0.25);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(125, 223, 138, 0.4);
+            background: #95e8a0;
+        }
+
+        .btn-download-outline {
+            display: inline-block;
+            background: transparent;
+            color: #fff;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+            margin-left: 12px;
+        }
+
+        .btn-download-outline:hover {
+            border-color: #7ddf8a;
+            background: rgba(125, 223, 138, 0.08);
+        }
+
+        /* ===== SECTION GENERAL ===== */
+        section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(45, 122, 58, 0.1);
+            color: #2d7a3a;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 38px;
+            font-weight: 800;
+            color: #0f2b0f;
+            margin-bottom: 16px;
+            line-height: 1.15;
+        }
+
+        .section-title .green {
+            color: #2d7a3a;
+        }
+
+        .section-sub {
+            font-size: 18px;
+            color: #3d5a3d;
+            max-width: 640px;
+            margin-bottom: 40px;
+        }
+
+        /* ===== PROBLEMA ===== */
+        #problema {
+            background: #fff;
+            border-radius: 40px;
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+        }
+
+        .problema-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .problema-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: #f5faf5;
+            padding: 24px;
+            border-radius: 20px;
+            border-left: 4px solid #2d7a3a;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .stat-card .big {
+            font-size: 32px;
+            font-weight: 800;
+            color: #2d7a3a;
+        }
+
+        .stat-card .desc {
+            font-size: 14px;
+            color: #4a6a4a;
+        }
+
+        .stat-card .emoji-big {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        /* ===== CARACTERÍSTICAS ===== */
+        #caracteristicas {
+            background: #f5faf5;
+            border-radius: 40px;
+            margin-top: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 32px 28px;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: 0.3s;
+            border: 1px solid rgba(45, 122, 58, 0.06);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(45, 122, 58, 0.08);
+            border-color: rgba(45, 122, 58, 0.12);
+        }
+
+        .feature-card .icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #0f2b0f;
+        }
+
+        .feature-card p {
+            color: #4a6a4a;
+            font-size: 14px;
+        }
+
+        .feature-card .badge-feature {
+            display: inline-block;
+            margin-top: 12px;
+            background: rgba(45, 122, 58, 0.08);
+            color: #2d7a3a;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* ===== GAMIFICACIÓN ===== */
+        #gamificacion {
+            background: linear-gradient(135deg, #0f2b0f, #1a4a2a);
+            border-radius: 40px;
+            color: #fff;
+            margin-top: 40px;
+            padding: 80px 60px;
+        }
+
+        #gamificacion .section-title {
+            color: #fff;
+        }
+        #gamificacion .section-title .green {
+            color: #7ddf8a;
+        }
+        #gamificacion .section-sub {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .gamification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .gami-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 28px 24px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(4px);
+            transition: 0.3s;
+        }
+
+        .gami-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: scale(1.02);
+        }
+
+        .gami-card .emoji {
+            font-size: 44px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .gami-card h4 {
+            font-size: 18px;
+            color: #7ddf8a;
+        }
+        .gami-card p {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+        .gami-card .points {
+            font-size: 12px;
+            background: rgba(125, 223, 138, 0.12);
+            padding: 2px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 8px;
+            color: #7ddf8a;
+        }
+
+        /* ===== RESULTADOS ===== */
+        #resultados {
+            background: #fff;
+            border-radius: 40px;
+            margin-top: 40px;
+        }
+
+        .resultados-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .result-item {
+            background: #f5faf5;
+            padding: 28px;
+            border-radius: 20px;
+            border-bottom: 3px solid #2d7a3a;
+        }
+
+        .result-item .num {
+            font-size: 42px;
+            font-weight: 800;
+            color: #2d7a3a;
+        }
+        .result-item .label {
+            font-size: 14px;
+            color: #4a6a4a;
+            font-weight: 500;
+        }
+        .result-item p {
+            margin-top: 8px;
+            color: #3d5a3d;
+            font-size: 14px;
+        }
+
+        /* ===== QR + SCANNER ===== */
+        #qr-section {
+            background: #fff;
+            border-radius: 40px;
+            margin-top: 40px;
+            padding: 60px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .qr-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .qr-box {
+            background: #f5faf5;
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            border: 2px dashed rgba(45, 122, 58, 0.15);
+        }
+
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #qrcode img,
+        #qrcode canvas {
+            width: 200px !important;
+            height: 200px !important;
+            image-rendering: pixelated;
+            border-radius: 16px;
+            background: white;
+            padding: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .scanner-area {
+            background: #f5faf5;
+            border-radius: 24px;
+            padding: 30px;
+        }
+
+        .scanner-area .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .scanner-area .input-group input {
+            flex: 1;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(45, 122, 58, 0.15);
+            background: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .scanner-area .input-group input:focus {
+            border-color: #2d7a3a;
+            box-shadow: 0 0 0 3px rgba(45, 122, 58, 0.08);
+        }
+
+        .scanner-area .input-group button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 16px;
+            background: #2d7a3a;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .scanner-area .input-group button:hover {
+            background: #1e5a28;
+            transform: scale(1.02);
+        }
+
+        .scan-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border: 2px dashed rgba(45, 122, 58, 0.2);
+            border-radius: 16px;
+            background: #fff;
+            color: #2d7a3a;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .scan-btn:hover {
+            border-color: #2d7a3a;
+            background: rgba(45, 122, 58, 0.04);
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        #result {
+            margin-top: 16px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            background: rgba(45, 122, 58, 0.06);
+            border: 1px solid rgba(45, 122, 58, 0.12);
+            display: none;
+            word-break: break-all;
+        }
+
+        #result.show {
+            display: block;
+        }
+
+        #result .badge-success {
+            display: inline-block;
+            background: rgba(45, 122, 58, 0.1);
+            color: #2d7a3a;
+            font-size: 11px;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        #result .value {
+            margin-top: 4px;
+            font-weight: 600;
+            color: #0f2b0f;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0f2b0f;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            margin-top: 40px;
+        }
+
+        footer .footer-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #7ddf8a;
+        }
+
+        footer a {
+            color: #7ddf8a;
+            text-decoration: none;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .hero-text h1 {
+                font-size: 38px;
+            }
+            .problema-grid,
+            .qr-grid,
+            .resultados-grid {
+                grid-template-columns: 1fr;
+            }
+            nav .nav-links {
+                display: none;
+            }
+            #gamificacion {
+                padding: 60px 30px;
+            }
+            #qr-section {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 40px 20px;
+            }
+            .hero {
+                min-height: auto;
+                padding: 60px 20px;
+            }
+            .hero-text h1 {
+                font-size: 30px;
+            }
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .phone-mockup {
+                max-width: 240px;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+            .problema-stats {
+                grid-template-columns: 1fr;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .gamification-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .resultados-grid {
+                grid-template-columns: 1fr;
+            }
+            .qr-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAV ===== -->
+    <nav>
+        <div class="logo">♻️ Recicla<span>Comunidad</span></div>
+        <ul class="nav-links">
+            <li><a href="#problema">Problema</a></li>
+            <li><a href="#caracteristicas">Características</a></li>
+            <li><a href="#gamificacion">Gamificación</a></li>
+            <li><a href="#resultados">Resultados</a></li>
+            <li><a href="#qr-section" class="nav-cta">QR + Scanner</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="section-tag" style="background:rgba(255,255,255,0.06);color:#7ddf8a;">🌍 Proyecto de Investigación</div>
+                <h1>
+                    Recicla <br /><span class="highlight">Comunidad</span>
+                </h1>
+                <p>
+                    Una aplicación móvil que combina <strong>geolocalización</strong>,
+                    <strong>gamificación</strong> y <strong>educación ambiental</strong>
+                    para transformar la forma en que las comunidades gestionan sus residuos.
+                </p>
+                <div>
+                    <a href="#qr-section" class="btn-download">📱 Escanear QR</a>
+                    <a href="#caracteristicas" class="btn-download-outline">Explorar</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="number">+350</span>
+                        <span class="label">Centros de acopio</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">12</span>
+                        <span class="label">Medallas de logro</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">100%</span>
+                        <span class="label">Código abierto</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-phone">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="app-header">
+                            <span>♻️ Recicla</span>
+                            <span class="badge">v2.0</span>
+                        </div>
+                        <div class="points-display">
+                            <div class="pts">1,280</div>
+                            <div class="pts-label">puntos totales</div>
+                        </div>
+                        <div class="recycling-grid">
+                            <div class="item">🥤 <span class="label">Plástico</span></div>
+                            <div class="item">🍾 <span class="label">Vidrio</span></div>
+                            <div class="item">📦 <span class="label">Cartón</span></div>
+                            <div class="item">🥫 <span class="label">Metal</span></div>
+                            <div class="item">🍂 <span class="label">Orgánico</span></div>
+                            <div class="item">📄 <span class="label">Papel</span></div>
+                        </div>
+                        <div class="streak-bar">
+                            <span>🔥 Racha: <strong style="color:#ff8a5c;">7 días</strong></span>
+                            <span>🏅 Eco Experto</span>
+                        </div>
+                        <div style="font-size:9px;color:rgba(255,255,255,0.2);text-align:center;margin-top:4px;">
+                            <span>⬅️ Desliza para jugar ➡️</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== PROBLEMA ===== -->
+    <section id="problema">
+        <div class="problema-grid">
+            <div>
+                <span class="section-tag">⚠️ Desafío ambiental</span>
+                <h2 class="section-title">
+                    El problema del <span class="green">reciclaje</span>
+                </h2>
+                <p class="section-sub">
+                    La desconexión entre la voluntad ciudadana y el conocimiento técnico
+                    sobre <strong>cómo y dónde reciclar</strong> es una barrera crítica
+                    que frena la economía circular.
+                </p>
+                <div class="problema-stats">
+                    <div class="stat-card">
+                        <div class="emoji-big">🗑️</div>
+                        <div class="big">2.01 mil M</div>
+                        <div class="desc">Toneladas de residuos sólidos generados al año a nivel mundial (Banco Mundial)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="emoji-big">🌊</div>
+                        <div class="big">8 M</div>
+                        <div class="desc">Toneladas de plástico terminan en el océano cada año</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="emoji-big">♻️</div>
+                        <div class="big">9%</div>
+                        <div class="desc">Solo el 9% de los residuos plásticos se recicla realmente</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="emoji-big">🏠</div>
+                        <div class="big">70%</div>
+                        <div class="desc">De los residuos reciclables provienen de los hogares</div>
+                    </div>
+                </div>
+            </div>
+            <div style="background:#f5faf5;border-radius:24px;padding:30px;">
+                <h3 style="color:#0f2b0f;font-size:20px;margin-bottom:12px;">🔍 ¿Por qué no reciclamos más?</h3>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+                    <li style="background:#fff;padding:16px 20px;border-radius:14px;border-left:3px solid #2d7a3a;">
+                        <strong>❓ Desinformación:</strong> No saber cómo separar correctamente.
+                    </li>
+                    <li style="background:#fff;padding:16px 20px;border-radius:14px;border-left:3px solid #7ddf8a;">
+                        <strong>📍 Desconocimiento:</strong> No conocer la ubicación de centros de acopio.
+                    </li>
+                    <li style="background:#fff;padding:16px 20px;border-radius:14px;border-left:3px solid #ff8a5c;">
+                        <strong>😐 Desmotivación:</strong> Falta de incentivos y recompensas.
+                    </li>
+                    <li style="background:#fff;padding:16px 20px;border-radius:14px;border-left:3px solid #6c63ff;">
+                        <strong>🧠 Hábito:</strong> El reciclaje no está integrado en la rutina diaria.
+                    </li>
+                </ul>
+                <div style="margin-top:16px;background:#0f2b0f;color:#fff;padding:14px 20px;border-radius:14px;font-size:13px;">
+                    💡 <strong>Pregunta de investigación:</strong>
+                    ¿Puede una app móvil con geolocalización y recompensas mejorar la participación comunitaria en el reciclaje?
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CARACTERÍSTICAS ===== -->
+    <section id="caracteristicas">
+        <span class="section-tag">🚀 Solución tecnológica</span>
+        <h2 class="section-title">
+            ¿Qué hace <span class="green">Recicla Comunidad</span>?
+        </h2>
+        <p class="section-sub">
+            Una plataforma integral que combina <strong>educación, logística y motivación</strong>
+            en la palma de tu mano.
+        </p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="icon">📍</span>
+                <h3>Centros de acopio</h3>
+                <p>Filtra puntos de reciclaje por tipo de material (plástico, vidrio, papel, metal, orgánico). Geolocalización integrada.</p>
+                <span class="badge-feature">+350 ubicaciones</span>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🎮</span>
+                <h3>Minijuego de clasificación</h3>
+                <p>Pon a prueba tu velocidad clasificando residuos cotidianos. La dificultad aumenta con cada acierto. ¡Aprende jugando!</p>
+                <span class="badge-feature">⏱️ Contra reloj</span>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🏆</span>
+                <h3>Sistema de recompensas</h3>
+                <p>Gana puntos por material reciclado (vidrio: 15 pts, plástico: 10 pts). Desbloquea medallas y mantén rachas diarias.</p>
+                <span class="badge-feature">12 logros</span>
+            </div>
+            <div class="feature-card">
+                <span class="icon">📊</span>
+                <h3>Progreso visual</h3>
+                <p>Gráficos dinámicos que comparan el volumen de residuos reciclados por categoría. Motiva mediante retroalimentación visual.</p>
+                <span class="badge-feature">Barras proporcionales</span>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🧠</span>
+                <h3>Educación ambiental</h3>
+                <p>Tips diarios de reciclaje ("Enjuaga los envases de plástico") y datos interesantes sobre el impacto ecológico.</p>
+                <span class="badge-feature">M-Learning</span>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🐍</span>
+                <h3>Desarrollado con Python</h3>
+                <p>Framework Kivy para interfaces táctiles fluidas. Programación Orientada a Objetos. Código 100% abierto.</p>
+                <span class="badge-feature">Open Source</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GAMIFICACIÓN ===== -->
+    <section id="gamificacion">
+        <span class="section-tag" style="background:rgba(125,223,138,0.12);color:#7ddf8a;">🎯 Teoría de recompensas</span>
+        <h2 class="section-title">
+            Gamificación: <span class="green">convertir el reciclaje en un juego</span>
+        </h2>
+        <p class="section-sub">
+            Aplicamos dinámicas de juegos para fomentar hábitos sostenibles.
+            <strong>Puntos, rachas, medallas y desafíos</strong> que mantienen a los usuarios comprometidos.
+        </p>
+        <div class="gamification-grid">
+            <div class="gami-card">
+                <span class="emoji">🥇</span>
+                <h4>Medallas</h4>
+                <p>"Eco Experto", "Racha de 7 días", "Reciclador Pro" y más</p>
+                <span class="points">🏅 12 logros</span>
+            </div>
+            <div class="gami-card">
+                <span class="emoji">🔥</span>
+                <h4>Rachas diarias</h4>
+                <p>Registra reciclaje diario para mantener tu racha. ¡No rompas la cadena!</p>
+                <span class="points">📆 Días consecutivos</span>
+            </div>
+            <div class="gami-card">
+                <span class="emoji">⭐</span>
+                <h4>Puntos por material</h4>
+                <p>Vidrio: 15 pts · Plástico: 10 pts · Metal: 12 pts · Papel: 8 pts</p>
+                <span class="points">📈 Sube de nivel</span>
+            </div>
+            <div class="gami-card">
+                <span class="emoji">🎮</span>
+                <h4>Minijuego interactivo</h4>
+                <p>Clasifica residuos contra reloj. La velocidad aumenta con tu precisión.</p>
+                <span class="points">⏱️ Tiempo decreciente</span>
+            </div>
+            <div class="gami-card">
+                <span class="emoji">📊</span>
+                <h4>Retroalimentación visual</h4>
+                <p>Gráficos de barras que comparan tu reciclaje por categoría. ¡Mira tu progreso!</p>
+                <span class="points">📈 Progreso en tiempo real</span>
+            </div>
+            <div class="gami-card">
+                <span class="emoji">🔁</span>
+                <h4>Economía circular</h4>
+                <p>Próximamente: canje de puntos por descuentos en comercios locales.</p>
+                <span class="points">🛍️ Aliados locales</span>
+            </div>
+        </div>
+        <div style="margin-top:30px;background:rgba(255,255,255,0.04);border-radius:20px;padding:24px;border:1px solid rgba(255,255,255,0.04);">
+            <p style="color:rgba(255,255,255,0.6);font-size:14px;text-align:center;">
+                <strong style="color:#7ddf8a;">📌 Hipótesis:</strong>
+                "Si se desarrolla una app que combine información precisa, educación y gamificación,
+                <strong style="color:#fff;">aumentará la participación y constancia</strong> en la separación de residuos."
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== RESULTADOS ===== -->
+    <section id="resultados">
+        <span class="section-tag">📊 Resultados del desarrollo</span>
+        <h2 class="section-title">
+            ¿Qué logramos con <span class="green">Recicla Comunidad</span>?
+        </h2>
+        <p class="section-sub">
+            La aplicación fue desarrollada con éxito, implementando todas las funcionalidades planeadas.
+            Estos son los <strong>resultados operativos</strong> obtenidos.
+        </p>
+        <div class="resultados-grid">
+            <div class="result-item">
+                <div class="num">✅</div>
+                <div class="label">Filtrado inteligente</div>
+                <p>El motor de búsqueda filtra centros de acopio por tipo de material. Al seleccionar "Plástico", muestra solo los puntos que lo aceptan.</p>
+            </div>
+            <div class="result-item">
+                <div class="num">🎮</div>
+                <div class="label">Minijuego funcional</div>
+                <p>El juego de clasificación reduce el tiempo límite con cada acierto (fórmula: <code>max(1.2, 4 - puntaje * 0.12)</code>). Aumenta la dificultad progresivamente.</p>
+            </div>
+            <div class="result-item">
+                <div class="num">📈</div>
+                <div class="label">Gráficos dinámicos</div>
+                <p>Barras proporcionales que comparan el volumen reciclado por categoría. Retroalimentación visual instantánea para el usuario.</p>
+            </div>
+            <div class="result-item">
+                <div class="num">🔥</div>
+                <div class="label">Sistema de rachas</div>
+                <p>Lógica temporal que compara fechas (datetime.now). Si la diferencia es 1 día, la racha aumenta; si es mayor, se reinicia a 1.</p>
+            </div>
+            <div class="result-item">
+                <div class="num">🏅</div>
+                <div class="label">12 medallas</div>
+                <p>Logros desbloqueables mediante condiciones (lambda functions): "Eco Experto", "Racha 7 días", "Reciclador 100", entre otros.</p>
+            </div>
+            <div class="result-item">
+                <div class="num">🐍</div>
+                <div class="label">Kivy + Python</div>
+                <p>Interfaz fluida con transiciones (ScreenManager) y animaciones. Código estructurado en POO. Actualización en tiempo real con Clock.schedule_interval.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== QR + SCANNER ===== -->
+    <section id="qr-section">
+        <span class="section-tag">📱 Interactúa con la app</span>
+        <h2 class="section-title">
+            Escanea el <span class="green">código QR</span>
+        </h2>
+        <p class="section-sub">
+            Genera tu propio QR o sube una imagen para decodificarla.
+            Así funciona el módulo de escaneo de <strong>Recicla Comunidad</strong>.
+        </p>
+        <div class="qr-grid">
+            <div class="qr-box">
+                <h3 style="margin-bottom:12px;color:#0f2b0f;">🔲 Tu código QR</h3>
+                <div id="qrcode"></div>
+                <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;">
+                    <input
+                    type="text"
+                    id="qr-input"
+                    placeholder="Texto o URL..."
+                    value="https://reciclacomunidad.app"
+                    style="flex:1;padding:10px 16px;border-radius:12px;border:1px solid rgba(45,122,58,0.15);font-size:14px;"
+                    />
+                    <button id="generate-btn" style="padding:10px 20px;border:none;border-radius:12px;background:#2d7a3a;color:#fff;font-weight:700;cursor:pointer;">Generar</button>
+                </div>
+                <p style="font-size:12px;color:#4a6a4a;margin-top:8px;">
+                    💡 Escribe cualquier texto y genera su QR
+                </p>
+            </div>
+            <div class="scanner-area">
+                <h3 style="margin-bottom:12px;color:#0f2b0f;">📸 Escanear QR</h3>
+                <p style="font-size:13px;color:#4a6a4a;margin-bottom:16px;">
+                    Sube una imagen que contenga un código QR y lo decodificaremos automáticamente.
+                </p>
+                <label class="scan-btn" id="scan-label">
+                    📤 Seleccionar imagen con QR
+                    <input type="file" id="file-input" accept="image/*" />
+                </label>
+                <div id="result">
+                    <div class="badge-success">✅ QR detectado</div>
+                    <div class="value" id="decoded-text">—</div>
+                </div>
+                <div style="margin-top:16px;background:#f0f7f0;border-radius:16px;padding:16px;font-size:13px;color:#3d5a3d;">
+                    <strong>🔍 Dato interesante:</strong> El código QR de esta app usa el nivel de corrección H,
+                    lo que permite que sea legible incluso si está <strong>dañado hasta un 30%</strong>.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-logo">♻️ Recicla Comunidad</div>
+        <p style="margin-top:8px;max-width:500px;margin-left:auto;margin-right:auto;font-size:14px;">
+            Proyecto de investigación tecnológica · Framework Kivy · Python
+        </p>
+        <p style="margin-top:4px;font-size:13px;">
+            📚 Referencias: Kivy Organization · Python 3.x · Deterding et al. (2011) · Banco Mundial
+        </p>
+        <p style="margin-top:12px;font-size:12px;opacity:0.4;">
+            © 2026 · Código abierto · 🌱 Por un futuro más verde
+        </p>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js">
+    </script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js">
+    </script>
+
+    <script>
+        (function() {
+            'use strict';
+
+            const qrInput = document.getElementById('qr-input');
+            const generateBtn = document.getElementById('generate-btn');
+            const qrContainer = document.getElementById('qrcode');
+            const fileInput = document.getElementById('file-input');
+            const resultDiv = document.getElementById('result');
+            const decodedText = document.getElementById('decoded-text');
+
+            let qrCodeInstance = null;
+
+            // ─── Generar QR ────────────────────────────────
+            function generateQR(text) {
+                const cleanText = text.trim() || 'https://reciclacomunidad.app';
+                qrContainer.innerHTML = '';
+                qrCodeInstance = new QRCode(qrContainer, {
+                    text: cleanText,
+                    width: 200,
+                    height: 200,
+                    colorDark: '#0f2b0f',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H,
+                });
+                qrInput.value = cleanText;
+            }
+
+            // ─── Escanear QR ──────────────────────────────
+            function decodeQRFromImage(imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const html5QrCode = new Html5Qrcode('qrcode');
+                    html5QrCode
+                        .scanFile(imageFile, true)
+                        .then(decodedTextContent => {
+                            resultDiv.classList.add('show');
+                            decodedText.textContent = decodedTextContent;
+                            resultDiv.querySelector('.badge-success').textContent = '✅ QR detectado';
+                            resultDiv.style.borderColor = 'rgba(45,122,58,0.2)';
+                            generateQR(decodedTextContent);
+                        })
+                        .catch(err => {
+                            resultDiv.classList.add('show');
+                            decodedText.textContent = '❌ No se pudo leer el QR. Intenta con otra imagen.';
+                            resultDiv.querySelector('.badge-success').textContent = '⚠️ Error';
+                            resultDiv.style.borderColor = 'rgba(255,70,70,0.2)';
+                            console.warn('Error al escanear:', err);
+                        })
+                        .finally(() => {
+                            generateQR(qrInput.value);
+                        });
+                };
+                reader.readAsDataURL(imageFile);
+            }
+
+            // ─── Event Listeners ──────────────────────────
+            generateBtn.addEventListener('click', function() {
+                generateQR(qrInput.value);
+            });
+
+            qrInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') generateQR(qrInput.value);
+            });
+
+            fileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                if (!file.type.startsWith('image/')) {
+                    resultDiv.classList.add('show');
+                    decodedText.textContent = '⚠️ Por favor selecciona una imagen válida.';
+                    resultDiv.querySelector('.badge-success').textContent = '❌ Error';
+                    resultDiv.style.borderColor = 'rgba(255,70,70,0.2)';
+                    return;
+                }
+                decodeQRFromImage(file);
+                fileInput.value = '';
+            });
+
+            // ─── Inicializar ──────────────────────────────
+            generateQR('https://reciclacomunidad.app');
+
+        })();
+    </script>
+
+</body>
+</html>
